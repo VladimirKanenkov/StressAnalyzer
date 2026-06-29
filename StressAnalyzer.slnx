@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StressAnalyzer.Api/StressAnalyzer.Api.csproj" />
+    <Project Path="src/StressAnalyzer.CalculationWorker/StressAnalyzer.CalculationWorker.csproj" />
+    <Project Path="src/StressAnalyzer.Contracts/StressAnalyzer.Contracts.csproj" />
+    <Project Path="src/StressAnalyzer.Domain/StressAnalyzer.Domain.csproj" />
+    <Project Path="src/StressAnalyzer.Infrastructure/StressAnalyzer.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StressAnalyzer.Tests/StressAnalyzer.Tests.csproj" />
+  </Folder>
+</Solution>

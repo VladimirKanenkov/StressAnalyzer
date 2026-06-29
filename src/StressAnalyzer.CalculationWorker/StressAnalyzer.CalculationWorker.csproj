@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-StressAnalyzer.CalculationWorker-69b3bba4-6cbc-4e15-b260-0160463f3039</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.9" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.9" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\StressAnalyzer.Contracts\StressAnalyzer.Contracts.csproj" />
+    <ProjectReference Include="..\StressAnalyzer.Infrastructure\StressAnalyzer.Infrastructure.csproj" />
+    <ProjectReference Include="..\StressAnalyzer.Domain\StressAnalyzer.Domain.csproj" />
+  </ItemGroup>
+</Project>
