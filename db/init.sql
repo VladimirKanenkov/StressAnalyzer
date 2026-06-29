@@ -10,6 +10,8 @@ CREATE TABLE calculations (
     PRIMARY KEY (id, created_at)
 ) PARTITION BY RANGE (created_at);
 
+CREATE TABLE calculations_2026_06 PARTITION OF calculations
+    FOR VALUES FROM ('2026-06-01') TO ('2026-07-01');
 CREATE TABLE calculations_2026_07 PARTITION OF calculations
     FOR VALUES FROM ('2026-07-01') TO ('2026-08-01');
 CREATE TABLE calculations_2026_08 PARTITION OF calculations

@@ -1,0 +1,31 @@
+[
+  {
+    "Name": "Api + Worker",
+    "Projects": [
+      {
+        "Path": "src\\StressAnalyzer.Api\\StressAnalyzer.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "StressAnalyzer.Api"
+      },
+      {
+        "Path": "src\\StressAnalyzer.CalculationWorker\\StressAnalyzer.CalculationWorker.csproj",
+        "Action": "Start",
+        "DebugTarget": "StressAnalyzer.CalculationWorker"
+      }
+    ]
+  },
+  {
+    "Name": "Api only",
+    "Projects": [
+      {
+        "Path": "src\\StressAnalyzer.Api\\StressAnalyzer.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "StressAnalyzer.Api"
+      },
+      {
+        "Path": "src\\StressAnalyzer.CalculationWorker\\StressAnalyzer.CalculationWorker.csproj",
+        "Action": "None"
+      }
+    ]
+  }
+]

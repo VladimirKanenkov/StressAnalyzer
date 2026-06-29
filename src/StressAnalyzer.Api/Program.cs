@@ -1,6 +1,5 @@
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
-using StressAnalyzer.Api;
 using StressAnalyzer.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,9 +21,6 @@ else
 }
 
 // MassTransit + RabbitMQ
-DebugSessionLog.Write("C", "Program.cs:massTransit", "Configuring MassTransit RabbitMQ",
-    new { rabbitMq = builder.Configuration.GetConnectionString("RabbitMQ"), environment = builder.Environment.EnvironmentName });
-
 builder.Services.AddMassTransit(x =>
 {
     x.UsingRabbitMq((ctx, cfg) =>
@@ -35,12 +31,6 @@ builder.Services.AddMassTransit(x =>
 });
 
 var app = builder.Build();
-
-app.Lifetime.ApplicationStarted.Register(() =>
-{
-    var urls = app.Urls.Any() ? string.Join(",", app.Urls) : builder.Configuration["ASPNETCORE_URLS"] ?? "unknown";
-    DebugSessionLog.Write("B", "Program.cs:started", "API application started", new { urls, port5000Listening = urls.Contains("5000") });
-});
 
 if (app.Environment.IsDevelopment())
 {

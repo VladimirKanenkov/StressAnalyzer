@@ -1,0 +1,9 @@
+<Project>
+  <!-- Останавливает запущенные Api/Worker перед сборкой, чтобы не блокировать DLL (MSB3027) -->
+  <Target Name="StopStressAnalyzerHostsBeforeBuild"
+          BeforeTargets="Build"
+          Condition="'$(DesignTimeBuild)' != 'true' AND '$(CI)' != 'true' AND '$(OS)' == 'Windows_NT'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)scripts\stop-hosts.ps1&quot;"
+          IgnoreExitCode="true" />
+  </Target>
+</Project>
